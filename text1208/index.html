@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>9×9 打地鼠遊戲</title>
+  <title>3×3 打地鼠遊戲</title>
   <style>
     :root {
       --bg: #f4f1e8;
@@ -34,7 +34,7 @@
     }
 
     .game {
-      width: min(94vw, 680px);
+      width: min(94vw, 560px);
       background: rgba(255, 255, 255, 0.9);
       border: 4px solid var(--green-dark);
       border-radius: 24px;
@@ -84,9 +84,9 @@
 
     .board {
       display: grid;
-      grid-template-columns: repeat(9, 1fr);
-      gap: clamp(3px, 1vw, 7px);
-      padding: clamp(6px, 2vw, 12px);
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(8px, 2vw, 14px);
+      padding: clamp(14px, 4vw, 26px);
       background: var(--green);
       border: 5px solid var(--green-dark);
       border-radius: 18px;
@@ -211,7 +211,7 @@
 </head>
 <body>
   <main class="game">
-    <h1>9×9 打地鼠</h1>
+    <h1>3×3 打地鼠</h1>
     <p class="subtitle">30 秒內敲到越多地鼠，分數越高！</p>
 
     <section class="stats" aria-label="遊戲資訊">
@@ -220,7 +220,7 @@
       <div class="stat"><span>最高分</span><strong id="best">0</strong></div>
     </section>
 
-    <section id="board" class="board" aria-label="9乘9打地鼠棋盤"></section>
+    <section id="board" class="board" aria-label="3乘3打地鼠棋盤"></section>
 
     <div class="controls">
       <select id="difficulty" class="difficulty" aria-label="難度">
@@ -256,7 +256,7 @@
     let playing = false;
     let timerId = null;
     let moleTimers = new Map();
-    let bestScore = Number(localStorage.getItem('mole9x9Best') || 0);
+    let bestScore = Number(localStorage.getItem('mole3x3Best') || 0);
 
     bestEl.textContent = bestScore;
 
@@ -305,7 +305,7 @@
       const isNewBest = score > bestScore;
       if (isNewBest) {
         bestScore = score;
-        localStorage.setItem('mole9x9Best', String(bestScore));
+        localStorage.setItem('mole3x3Best', String(bestScore));
         bestEl.textContent = bestScore;
       }
 
@@ -353,7 +353,7 @@
       messageEl.textContent = '按下「開始遊戲」！';
     }
 
-    for (let i = 0; i < 81; i++) {
+    for (let i = 0; i < 9; i++) {
       const hole = document.createElement('button');
       hole.className = 'hole';
       hole.type = 'button';
